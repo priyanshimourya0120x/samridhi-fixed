@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Consultation Services | Samreddhe Singh{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="section-kicker">EXPLORE CONSULTATION AREAS</div><h1>Guidance for life's <em>many spaces.</em></h1><p>Choose a service to enquire about a consultation.</p></section>
+<section class="service-grid services-page section-pad">{% for service in services %}<article class="service-card"><span class="service-icon">{{ service.icon }}</span><h3>{{ service.title }}</h3><p>{{ service.description }}</p><a href="{{ url_for('main.contact') }}">Book / Enquire ↗</a></article>{% endfor %}</section>
+<div class="center-action"><a class="btn btn-maroon" href="{{ url_for('main.contact') }}">Discuss your requirements</a></div>
+{% endblock %}

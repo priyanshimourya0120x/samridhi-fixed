@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal astrology, numerology and Vastu consultations with Samreddhe Singh in Delhi and online.">
+  <title>{% block title %}Samreddhe Singh | Astrology, Numerology & Vastu{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta name="theme-color" content="#4c1727">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('main.home') }}"><span class="brand-mark">✧</span><span>SAMREDDHE SINGH<small>ASTROLOGY · NUMEROLOGY · VASTU</small></span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <nav class="nav-links">
+    <a href="{{ url_for('main.home') }}">Home</a><a href="{{ url_for('main.about') }}">About</a>
+    <a href="{{ url_for('main.services_page') }}">Services</a><a href="{{ url_for('main.contact') }}">Contact</a>
+    <a class="nav-cta" href="{{ url_for('main.contact') }}">Book a Consultation</a>
+  </nav>
+</header>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}<div class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer">
+  <div><a class="brand brand-light" href="{{ url_for('main.home') }}"><span class="brand-mark">✧</span><span>SAMREDDHE SINGH<small>GUIDANCE WITH CLARITY & CARE</small></span></a><p>Astrology, Numerology and Vastu consultations.</p></div>
+  <div><h4>Explore</h4><a href="{{ url_for('main.about') }}">About</a><a href="{{ url_for('main.services_page') }}">Services</a><a href="{{ url_for('main.contact') }}">Book consultation</a></div>
+  <div><h4>Connect</h4><a href="tel:+{{ phone_digits }}">{{ phone_display }}</a><a href="{{ instagram_url }}" target="_blank" rel="noopener">Instagram @smredhi9</a><span>Dwarka, Delhi, India 110075</span></div>
+  <div class="copyright">© <span id="year"></span> Samreddhe Singh. All rights reserved.</div>
+</footer>
+<a class="whatsapp-float" href="https://wa.me/{{ phone_digits }}?text=Hello%20Samreddhe%20Ma'am%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">◉</a>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body></html>

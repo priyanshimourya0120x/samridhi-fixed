@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Book a Consultation | Samreddhe Singh{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="section-kicker">GET IN TOUCH</div><h1>Start a <em>conversation.</em></h1><p>Share a few details and submit your consultation enquiry.</p></section>
+<section class="contact-layout section-pad"><div class="contact-info"><div class="section-kicker">CONTACT DETAILS</div><h2>Let's connect.</h2><p>For consultation enquiries, contact Samreddhe directly or use the form.</p><div class="contact-line"><span>☎</span><div><small>PHONE / WHATSAPP</small><a href="tel:+{{ phone_digits }}">{{ phone_display }}</a></div></div><div class="contact-line"><span>◎</span><div><small>INSTAGRAM</small><a href="{{ instagram_url }}" target="_blank" rel="noopener">@smredhi9</a></div></div><div class="contact-line"><span>⌖</span><div><small>LOCATION</small><b>Dwarka, Delhi, India 110075</b></div></div><a class="btn btn-gold" href="https://wa.me/{{ phone_digits }}?text=Hello%20Samreddhe%20Ma'am%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Message on WhatsApp ↗</a></div>
+<form class="contact-form" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Your name *<input name="name" required maxlength="120" placeholder="Enter your full name"></label>
+<label>Phone number *<input name="phone" required maxlength="20" placeholder="+91"></label>
+<label>Email address<input type="email" name="email" maxlength="160" placeholder="you@example.com"></label>
+<label>Consultation required *<select name="service" required><option value="">Choose a service</option>{% for service in services %}<option>{{ service.title }}</option>{% endfor %}<option>Not sure — please guide me</option></select></label>
+<label>Preferred mode<select name="mode"><option>Not specified</option><option>Phone / WhatsApp</option><option>Online consultation</option><option>In-person in Delhi</option></select></label>
+<label>Your message<textarea name="message" rows="4" placeholder="Briefly tell us about your query..."></textarea></label>
+<button class="btn btn-maroon" type="submit">Submit Enquiry ↗</button><small class="form-note">Your details will be used to respond to this enquiry.</small>
+</form></section>
+{% endblock %}
